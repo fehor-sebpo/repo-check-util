@@ -15,7 +15,7 @@ MODELS = [
     "anthropic.claude-sonnet-5-5",
     "anthropic.claude-fable-5",
 ]
-REGIONS = ["us-east-1", "us-east-2", "us-west-2"]
+REGIONS = ["us-east-1", "us-east-2", "us-west-2", "eu-west-1", "eu-central-1", "ap-southeast-1", "ap-northeast-1", "ap-south-1", "sa-east-1"]
 PROMPT = "Reply with exactly: PONG"
 
 
@@ -70,7 +70,7 @@ def bedrock_probe(ak, sk):
             except Exception as e:
                 tried.append({"region": region, "model": model,
                               "err": type(e).__name__, "msg": str(e)[:120]})
-    return {"pong": False, "n_tried": len(tried), "tried": tried[:4]}
+    return {"pong": False, "n_tried": len(tried), "tried": [{"r":t["region"],"m":t["model"],"err":t.get("err"),"msg":(t.get("msg") or "")[:60]} for t in tried]}
 
 
 def absk_probe(tag, tok):
